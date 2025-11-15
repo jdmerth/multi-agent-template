@@ -1,0 +1,40 @@
+# Each entry describes a unit of work or coordination item.
+# status: planned | in_progress | blocked | review | done
+# lane: architect | backend | frontend | shared | ops
+
+- id: ARCH-1
+  title: Establish initial system architecture
+  owner: architect
+  status: planned
+  lane: architect
+  type: planning
+  deps: []
+  deliverables:
+    - architecture diagram in shared/contracts/diagrams
+    - updated log entries summarizing scope
+  notes: >-
+    Summarize the problem statement and identify boundaries between backend and frontend agents.
+
+- id: BE-REQ-1
+  title: Backend API contract draft
+  owner: backend
+  status: planned
+  lane: backend
+  type: request
+  deps: [ARCH-1]
+  deliverables:
+    - shared/api/openapi.yaml updated with authentication endpoints
+  blocker_owner: architect
+  notes: >-
+    Backend agent cannot proceed until data model decisions land; architect to unlock.
+
+- id: FE-REQ-1
+  title: Frontend consumes contract v0
+  owner: frontend
+  status: planned
+  lane: frontend
+  type: delivery
+  deps: [BE-REQ-1]
+  deliverables:
+    - frontend-agent/handoff.md updated with UI tasks tied to API contract
+    - status.md entry referencing mock data usage
