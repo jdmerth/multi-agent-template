@@ -1,5 +1,6 @@
 # Backend Requests to Architect
 
+## Examples
 - **REQ-API-001**
   - Need confirmation on pagination strategy for user list endpoint.
   - Impacts tasks: BE-REQ-1, FE-REQ-1.
